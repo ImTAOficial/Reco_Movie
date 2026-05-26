@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inicio | RecoIA Movies{% endblock %}
+
+{% block content %}
+<section class="home-slider" data-home-slider>
+    {% if popular_movies %}
+        <div class="slider-track">
+            {% for movie in popular_movies|slice:":8" %}
+                <article class="slider-panel{% if forloop.first %} is-active{% endif %}" data-slide-panel {% if not forloop.first %}hidden{% endif %} {% if movie.backdrop_url %}style="--slide-backdrop: url('{{ movie.backdrop_url }}');"{% endif %}>
+                    <div class="slider-copy">
+                        <span class="eyebrow">Populares ahora</span>
+                        <h1>{{ movie.title }}</h1>
+                        <p>{{ movie.overview|truncatechars:230 }}</p>
+                        <div class="hero-actions">
+                            <a class="button primary" href="{% url 'movies:detail' movie.id %}">Ver detalle</a>
+                            <a class="button secondary" href="{% url 'movies:catalog' %}">Explorar catalogo</a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <div class="slider-controls">
+            <button type="button" aria-label="Pelicula anterior" data-slide-prev>&lt;</button>
+            <div class="slider-dots" aria-label="Indicadores del slider">
+                {% for movie in popular_movies|slice:":8" %}
+                    <button class="{% if forloop.first %}is-active{% endif %}" type="button" aria-label="Ver pelicula {{ forloop.counter }}" data-slide-dot="{{ forloop.counter0 }}"></button>
+                {% endfor %}
+            </div>
+            <button type="button" aria-label="Pelicula siguiente" data-slide-next>&gt;</button>
+        </div>
+    {% else %}
+        <div class="slider-empty">
+            <span class="eyebrow">Catalogo TMDB</span>
+            <h1>Peliculas populares en un catalogo tipo streaming.</h1>
+            <p>Cuando TMDB responda, aqui aparecera el slide principal con las peliculas mas populares.</p>
+            <a class="button primary" href="{% url 'movies:catalog' %}">Explorar catalogo</a>
+        </div>
+    {% endif %}
+
+    <form class="movie-search-form" action="{% url 'movies:search' %}" method="get">
+        <input type="search" name="q" placeholder="Buscar pelicula" aria-label="Buscar pelicula">
+        <button class="button primary" type="submit">Buscar</button>
+    </form>
+</section>
+
+{% if catalog_error %}
+    <section class="movie-section">
+        <p class="form-error">{{ catalog_error }}</p>
+    </section>
+{% endif %}
+
+{% if show_recommendations %}
+    <section class="movie-section">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">Para ti</span>
+                <h2>Recomendados</h2>
+                {% if movie_interaction.label %}
+                    <p class="section-note">Basado en "{{ movie_interaction.label }}".</p>
+                {% endif %}
+            </div>
+            <a class="button secondary" href="{% url 'movies:search' %}">Buscar mas</a>
+        </div>
+
+        {% include 'movies/partials/movie_grid.html' with movies=recommended_movies %}
+    </section>
+{% endif %}
+
+<section class="movie-section">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">Estrenos</span>
+            <h2>Proximos estrenos</h2>
+        </div>
+        <a class="button secondary" href="{% url 'movies:catalog' %}">Ver catalogo</a>
+    </div>
+
+    {% include 'movies/partials/movie_grid.html' with movies=upcoming_movies %}
+</section>
+{% endblock %}

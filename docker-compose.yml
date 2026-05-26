@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    container_name: recoia-web
+    env_file:
+      - .env
+    environment:
+      RUNNING_IN_DOCKER: "1"
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,0.0.0.0}"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-}"
+      SQLITE_DB_PATH: "/app/data/db.sqlite3"
+      USE_WHITENOISE: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Volumen persistente dedicado a la base SQLite.
+      - recoia_sqlite:/app/data
+      # Los estaticos pueden regenerarse, pero se separan de la imagen.
+      - recoia_staticfiles:/app/staticfiles
+    restart: unless-stopped
+
+volumes:
+  recoia_sqlite:
+  recoia_staticfiles:

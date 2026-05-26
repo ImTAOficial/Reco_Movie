@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Usuarios | RecoIA{% endblock %}
+
+{% block content %}
+<section class="admin-shell">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">Administracion</span>
+            <h1>Usuarios</h1>
+        </div>
+        <a class="button primary" href="{% url 'core:user_create' %}">Nuevo usuario</a>
+    </div>
+
+    <div class="data-panel">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Perfil</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in user_rows %}
+                    <tr>
+                        <td>
+                            <strong>{{ row.user.username }}</strong>
+                            {% if row.is_current %}
+                                <small>Sesion actual</small>
+                            {% endif %}
+                        </td>
+                        <td>{{ row.user.get_full_name|default:"Sin nombre" }}</td>
+                        <td><span class="table-badge">{{ row.role_label }}</span></td>
+                        <td>
+                            {% if row.user.is_active %}
+                                <span class="table-badge success">Activo</span>
+                            {% else %}
+                                <span class="table-badge muted">Inactivo</span>
+                            {% endif %}
+                        </td>
+                        <td class="table-actions">
+                            <a href="{% url 'core:user_update' row.user.id %}">Editar</a>
+                            {% if not row.is_current %}
+                                <a class="danger" href="{% url 'core:user_delete' row.user.id %}">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">No hay usuarios registrados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

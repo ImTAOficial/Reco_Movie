@@ -1,0 +1,215 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard | RecoIA{% endblock %}
+
+{% block content %}
+<section class="dashboard-shell model-dashboard" data-model-dashboard data-models-url="{{ models_url }}">
+    <div class="dashboard-content">
+        <header class="dashboard-top model-top">
+            <div>
+                <span class="eyebrow">Dashboard</span>
+                <h1>Analisis de recomendaciones</h1>
+                <p>
+                    <strong data-online-users>{{ online_users_count }}</strong>
+                    usuarios en linea actualmente
+                </p>
+            </div>
+            <div class="model-status">
+                <div class="status-pill">
+                    <span></span>
+                    <strong data-model-status>Preparando analisis</strong>
+                </div>
+                <small data-model-updated>Esperando datos</small>
+            </div>
+        </header>
+
+        <section class="model-controls" aria-label="Controles de modelos">
+            <label>
+                <span>Clusters</span>
+                <input type="range" min="2" max="12" value="6" data-cluster-input>
+                <output data-cluster-output>6</output>
+            </label>
+            <label>
+                <span>Vecinos</span>
+                <input type="range" min="2" max="15" value="8" data-neighbor-input>
+                <output data-neighbor-output>8</output>
+            </label>
+            <button class="history-toggle is-active" type="button" aria-pressed="true" data-history-toggle>
+                <span data-history-toggle-indicator></span>
+                <strong data-history-toggle-label>Historico MovieLens activo</strong>
+            </button>
+            <button class="button primary" type="button" data-model-refresh>Actualizar</button>
+        </section>
+
+        <section class="model-board-grid" aria-label="Resumen y modelos">
+            <div class="model-board-column">
+                <div class="model-column-label">
+                    <strong>Resumen</strong>
+                </div>
+
+                <section class="dashboard-panel is-visible" data-panel="overview">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">Dataset</span>
+                        </div>
+                        <span class="last-update" data-overview-cache>Sin datos</span>
+                    </div>
+
+                    <div class="summary-grid model-card-grid" data-overview-cards>
+                        <article class="summary-card skeleton"></article>
+                        <article class="summary-card skeleton"></article>
+                        <article class="summary-card skeleton"></article>
+                        <article class="summary-card skeleton"></article>
+                    </div>
+
+                    <div class="model-visual-grid">
+                        <article class="model-chart-card">
+                            <div class="chart-heading">
+                                <strong>Distribucion de ratings</strong>
+                                <span>0.5 a 5 estrellas</span>
+                            </div>
+                            <canvas data-chart="rating-distribution" aria-label="Distribucion de ratings"></canvas>
+                        </article>
+                        <article class="model-chart-card">
+                            <div class="chart-heading">
+                                <strong>Generos del catalogo</strong>
+                                <span>Frecuencia principal</span>
+                            </div>
+                            <canvas data-chart="genre-distribution" aria-label="Distribucion de generos"></canvas>
+                        </article>
+                    </div>
+
+                    <div class="model-insight-list" data-overview-insights></div>
+
+                    <div class="search-signal-panel">
+                        <div class="chart-heading">
+                            <strong>Intereses de usuarios</strong>
+                            <span>Busquedas y clics</span>
+                        </div>
+
+                        <div class="summary-grid model-card-grid" data-search-cards>
+                            <article class="summary-card skeleton"></article>
+                            <article class="summary-card skeleton"></article>
+                            <article class="summary-card skeleton"></article>
+                            <article class="summary-card skeleton"></article>
+                        </div>
+
+                        <article class="model-chart-card">
+                            <div class="chart-heading">
+                                <strong>Senales mas frecuentes</strong>
+                                <span>Frecuencia</span>
+                            </div>
+                            <canvas data-chart="search-queries" aria-label="Busquedas de usuarios"></canvas>
+                        </article>
+
+                        <div class="search-recent-list" data-search-recent>
+                            <p>Presiona actualizar para consultar las busquedas.</p>
+                        </div>
+                        <div class="model-insight-list" data-search-insights></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="model-group">
+                <div class="model-column-label models-title">
+                    <strong>Modelos</strong>
+                </div>
+
+                <div class="model-group-grid">
+                    <div class="model-board-column">
+                        <div class="model-column-subtitle">KNN</div>
+                        <section class="dashboard-panel is-visible" data-panel="knn">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">Similitud coseno</span>
+                                </div>
+                                <span class="last-update" data-knn-updated>Sin datos</span>
+                            </div>
+
+                            <div class="summary-grid model-card-grid" data-knn-cards>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                            </div>
+
+                            <div class="model-visual-grid">
+                                <article class="model-chart-card wide">
+                                    <div class="chart-heading">
+                                        <strong>Peliculas cercanas</strong>
+                                        <span data-knn-base-title>Similitud del modelo</span>
+                                    </div>
+                                    <canvas data-chart="knn-similarity" aria-label="Peliculas similares"></canvas>
+                                </article>
+                                <article class="model-chart-card">
+                                    <div class="chart-heading">
+                                        <strong>Generos vecinos</strong>
+                                        <span>Afinidad detectada</span>
+                                    </div>
+                                    <canvas data-chart="knn-genres" aria-label="Generos de peliculas similares"></canvas>
+                                </article>
+                            </div>
+
+                            <div class="model-neighbor-list" data-knn-neighbors></div>
+                            <div class="model-insight-list" data-knn-insights></div>
+                        </section>
+                    </div>
+
+                    <div class="model-board-column">
+                        <div class="model-column-subtitle">K-Means</div>
+                        <section class="dashboard-panel is-visible" data-panel="kmeans">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">Clustering</span>
+                                </div>
+                                <span class="last-update" data-kmeans-updated>Sin datos</span>
+                            </div>
+
+                            <div class="summary-grid model-card-grid" data-kmeans-cards>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                                <article class="summary-card skeleton"></article>
+                            </div>
+
+                            <div class="model-visual-grid">
+                                <article class="model-chart-card wide">
+                                    <div class="chart-heading">
+                                        <strong>Afinidad por generos buscados</strong>
+                                        <span data-kmeans-chart-label>K-Means + MovieLens</span>
+                                    </div>
+                                    <canvas data-chart="kmeans-clusters" aria-label="Usuarios por cluster"></canvas>
+                                </article>
+                            </div>
+
+                            <div class="model-table-wrap">
+                                <table class="model-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Cluster</th>
+                                            <th>Usuarios</th>
+                                            <th>Rating prom.</th>
+                                            <th>Peliculas</th>
+                                            <th>Genero historico</th>
+                                            <th>Senal busqueda</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-kmeans-rows>
+                                        <tr>
+                                            <td colspan="6">Cargando analisis...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="model-insight-list" data-kmeans-insights></div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="chart-tooltip" hidden data-chart-tooltip></div>
+</section>
+{% endblock %}

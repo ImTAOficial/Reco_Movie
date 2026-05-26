@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Eliminar usuario | RecoIA{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <div class="confirm-panel">
+        <span class="eyebrow">Usuarios</span>
+        <h1>Eliminar {{ target_user.username }}</h1>
+        <p>Esta accion quitara el acceso de este usuario al sistema.</p>
+
+        {% if error %}
+            <p class="form-error">{{ error }}</p>
+            <a class="button secondary" href="{% url 'core:users_list' %}">Volver</a>
+        {% else %}
+            <form method="post" class="confirm-actions">
+                {% csrf_token %}
+                <a class="button secondary" href="{% url 'core:users_list' %}">Cancelar</a>
+                <button class="button danger" type="submit">Eliminar usuario</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ title }} | RecoIA{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">Usuarios</span>
+            <h1>{{ title }}</h1>
+        </div>
+        <a class="button secondary" href="{% url 'core:users_list' %}">Volver</a>
+    </div>
+
+    <form class="management-form" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="form-grid">
+            {% for field in form %}
+                <label class="{% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <em>{{ error }}</em>
+                    {% endfor %}
+                </label>
+            {% endfor %}
+        </div>
+
+        <button class="button primary" type="submit">{{ submit_label }}</button>
+    </form>
+</section>
+{% endblock %}

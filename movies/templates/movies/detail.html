@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{% if movie %}{{ movie.title }}{% else %}Pelicula{% endif %} | RecoIA Movies{% endblock %}
+
+{% block content %}
+{% if catalog_error %}
+    <section class="movie-page">
+        <p class="form-error">{{ catalog_error }}</p>
+    </section>
+{% elif movie %}
+    <section class="movie-detail-hero{% if movie.backdrop_url %} has-backdrop{% endif %}" {% if movie.backdrop_url %}style="--hero-backdrop: url('{{ movie.backdrop_url }}');"{% endif %}>
+        <div class="movie-detail-layout">
+            {% if movie.poster_url %}
+                <img class="detail-poster" src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+            {% endif %}
+            <div class="movie-detail-copy">
+                <span class="eyebrow">Detalle</span>
+                <h1>{{ movie.title }}</h1>
+                {% if movie.tagline %}
+                    <p class="tagline">{{ movie.tagline }}</p>
+                {% endif %}
+                <p>{{ movie.overview }}</p>
+                <div class="detail-meta">
+                    <span>{{ movie.vote_average|floatformat:1 }}/10</span>
+                    <span>{{ movie.release_date|default:"Sin fecha" }}</span>
+                    {% if movie.runtime %}
+                        <span>{{ movie.runtime }} min</span>
+                    {% endif %}
+                </div>
+                {% if movie.genres %}
+                    <div class="genre-list">
+                        {% for genre in movie.genres %}
+                            <span>{{ genre }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% else %}
+    <section class="movie-page">
+        <div class="empty-state">
+            <h1>No se encontro la pelicula.</h1>
+            <a class="button primary" href="{% url 'movies:catalog' %}">Volver al catalogo</a>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Buscar peliculas | RecoIA Movies{% endblock %}
+
+{% block content %}
+<section class="movie-page">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">Busqueda</span>
+            {% if query %}
+                <h1>Resultados para "{{ query }}"</h1>
+            {% else %}
+                <h1>Buscar peliculas</h1>
+            {% endif %}
+        </div>
+        <form class="inline-search" action="{% url 'movies:search' %}" method="get">
+            <input type="search" name="q" value="{{ query }}" placeholder="Buscar pelicula" aria-label="Buscar pelicula">
+            <button class="button primary" type="submit">Buscar</button>
+        </form>
+    </div>
+
+    {% if catalog_error %}
+        <p class="form-error">{{ catalog_error }}</p>
+    {% endif %}
+
+    {% include 'movies/partials/movie_grid.html' with movies=movies %}
+</section>
+{% endblock %}

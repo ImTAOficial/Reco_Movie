@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Peliculas | RecoIA Movies{% endblock %}
+
+{% block content %}
+<section class="movie-page">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">TMDB</span>
+            <h1>Catalogo de peliculas</h1>
+        </div>
+        <form class="inline-search" action="{% url 'movies:search' %}" method="get">
+            <input type="search" name="q" placeholder="Buscar pelicula" aria-label="Buscar pelicula">
+            <button class="button primary" type="submit">Buscar</button>
+        </form>
+    </div>
+
+    {% if catalog_error %}
+        <p class="form-error">{{ catalog_error }}</p>
+    {% endif %}
+
+    {% include 'movies/partials/movie_grid.html' with movies=movies %}
+</section>
+{% endblock %}

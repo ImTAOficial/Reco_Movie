@@ -1,0 +1,23 @@
+{% if movies %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <a class="movie-card" href="{% url 'movies:detail' movie.id %}">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="movie-poster-placeholder">{{ movie.title|first }}</div>
+                {% endif %}
+                <div class="movie-card-copy">
+                    <span>{{ movie.release_date|default:"Sin fecha" }}</span>
+                    <h3>{{ movie.title }}</h3>
+                    <small>{{ movie.vote_average|floatformat:1 }}/10</small>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No hay peliculas para mostrar.</h3>
+        <p>Cuando la conexion con TMDB este disponible, el catalogo aparecera aqui.</p>
+    </div>
+{% endif %}
